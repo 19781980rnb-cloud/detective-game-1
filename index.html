@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Дело № 015 — Детективное агентство</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&display=swap');
+:root{--paper:#eee5d3;--paper2:#e4d8c2;--ink:#211d19;--muted:#6d6255;--line:#8c7c67;--black:#171513}
+*{box-sizing:border-box}body{margin:0;background:#211e1a;color:var(--ink);font-family:Manrope,serif;min-height:100vh;padding:28px 14px}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.13;background-image:radial-gradient(#d7c7a8 .7px,transparent .7px);background-size:5px 5px}
+.shell{max-width:900px;margin:auto;background:var(--paper);min-height:85vh;border:1px solid #b6a58a;box-shadow:0 18px 70px #0009;position:relative}
+.shell:before{content:"";position:absolute;inset:10px;border:1px solid #9d8b70;pointer-events:none}
+header{text-align:center;padding:46px 28px 24px;position:relative}
+.eyebrow{font-size:10px;letter-spacing:4px;text-transform:uppercase;color:#796b57}
+h1,h2,h3{font-family:"Cormorant Garamond",serif;font-weight:600}h1{font-size:clamp(35px,7vw,58px);margin:8px 0 0;letter-spacing:1px}h2{font-size:clamp(27px,5vw,39px);margin:0 0 16px}h3{font-size:25px;margin:20px 0 8px}
+.rule{height:1px;background:linear-gradient(90deg,transparent,var(--line),transparent);margin:14px auto;max-width:520px}
+main{max-width:700px;margin:auto;padding:12px 35px 65px;position:relative}
+p{font-size:15px;line-height:1.85;white-space:pre-line}.lead{font-family:"Cormorant Garamond",serif;font-size:21px;line-height:1.6}
+.section{display:none;animation:fade .45s ease}.section.active{display:block}@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.kicker{text-transform:uppercase;letter-spacing:2.5px;font-size:10px;color:var(--muted);margin:0 0 10px}
+.prompt{margin-top:30px;padding-top:22px;border-top:1px solid #b6a58a}
+label{display:block;font-size:12px;letter-spacing:1px;text-transform:uppercase;color:#655a4d;margin:0 0 9px}
+input[type=text]{width:100%;padding:15px 16px;background:#f7f0e3;border:1px solid #9e8d72;color:var(--ink);font:16px Manrope;outline:none}
+input:focus{border-color:#2b2520;box-shadow:0 0 0 2px #2b252018}
+button{border:1px solid var(--black);background:var(--black);color:var(--paper);padding:14px 24px;font:600 11px Manrope;letter-spacing:2px;text-transform:uppercase;cursor:pointer;transition:.2s}
+button:hover{background:#40372d}button.secondary{background:transparent;color:var(--ink)}button.secondary:hover{background:#d9cbb4}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.feedback{min-height:26px;margin-top:12px;font-size:13px;color:#8b2f26}
+.note{border:1px solid #ad9b7c;background:#e8ddc9;padding:18px 20px;margin:20px 0}
+.evidence{padding-left:20px;line-height:2}.evidence li{padding-left:5px}
+.art{margin:22px 0;text-align:center}.art img{max-width:100%;max-height:430px;object-fit:contain;border:1px solid #aa987b;background:#e5dac6;padding:6px}.art figcaption{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-top:8px}
+.finalgrid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:24px}.finalcard{padding:20px;border:1px solid #aa987b;background:#e8ddc9}
+footer{text-align:center;padding:0 20px 35px;color:#7a6e5d;font-size:10px;letter-spacing:2px}
+#editToggle{position:fixed;right:14px;bottom:14px;z-index:5;font-size:10px;padding:12px 15px}
+#editor{display:none;position:fixed;z-index:10;inset:0;background:#100e0deF;overflow:auto;padding:20px}
+.editorbox{max-width:900px;margin:20px auto;background:var(--paper);padding:28px;box-shadow:0 15px 60px #000}
+.editorbox h2{margin-bottom:5px}.editorbox p{font-size:13px;color:#655a4d}
+.editfield{margin:16px 0}.editfield textarea{width:100%;min-height:95px;background:#f7f0e3;border:1px solid #aa987b;padding:12px;font:13px Manrope;color:#211d19;line-height:1.5}.editfield input{width:100%;padding:10px;background:#f7f0e3;border:1px solid #aa987b}
+.editfield small{display:block;color:#796b57;margin-bottom:6px}.editor-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+@media(max-width:600px){body{padding:0}.shell{min-height:100vh}.shell:before{inset:6px}header{padding:35px 20px 18px}main{padding:10px 24px 45px}.finalgrid{grid-template-columns:1fr}p{font-size:14px}}
+</style></head>
+<body>
+<div class="shell">
+<header><div class="eyebrow" id="brandline">Частное детективное агентство · Архив расследований</div><h1 id="brand">Дело № 015</h1><div class="rule"></div><div class="eyebrow">Поместье Уитмор · 15 октября</div></header>
+<main>
+<section class="section active" id="intro"><div class="kicker">Материалы дела</div><h2>Трагедия в поместье</h2><p class="lead" id="introText"></p><div class="prompt"><label id="weaponLabel">Укажите предполагаемое орудие убийства</label><input id="weaponInput" type="text" autocomplete="off" placeholder="Введите ответ…"><div class="actions"><button onclick="checkWeapon()">Подтвердить</button></div><div class="feedback" id="weaponFeedback"></div></div></section>
+<section class="section" id="branch"><div class="kicker">Первичный осмотр</div><h2>Заключение и свидетельства</h2><div id="branchText"></div><div id="branchImages"></div><div class="prompt"><label id="clockLabel">Какое время необходимо выставить на часах?</label><input id="clockInput" type="text" placeholder="Например, 00:00"><div class="actions"><button onclick="checkClock()">Проверить время</button></div><div class="feedback" id="clockFeedback"></div></div></section>
+<section class="section" id="clockSuccess"><div class="kicker">Доступ получен</div><h2>Секрет часового механизма</h2><p id="clockText"></p><div id="clockImage" class="art"></div><div class="note">Вы можете открыть <strong>конверт № 1</strong>. Из часов выпадает записка.</div><div class="prompt"><label id="identityLabel">Как звали жертву?</label><input id="identityInput" type="text" placeholder="Введите имя…"><div class="actions"><button onclick="checkIdentity()">Ответить</button></div><div class="feedback" id="identityFeedback"></div></div></section>
+<section class="section" id="evidence"><div class="kicker">Новые материалы</div><h2>Физические улики</h2><p id="envelopeText"></p><ol class="evidence" id="evidenceList"></ol><div class="note"><p id="readyText"></p><button onclick="showFinal()">Да, готовы</button></div></section>
+<section class="section" id="final"><div class="kicker">Разгадка дела</div><h2>Что произошло в ту ночь</h2><div class="finalgrid"><article class="finalcard"><h3 id="victimTitle">Кем была жертва?</h3><p id="victimText"></p></article><article class="finalcard"><h3 id="killerTitle">Кто убийца?</h3><p id="killerText"></p></article></div></section>
+</main><footer>VERITAS · ИСТИНА СКРЫТА В ДЕТАЛЯХ</footer></div>
+<button id="editToggle" class="secondary" onclick="openEditor()">Режим редактора</button>
+<div id="editor"><div class="editorbox"><div class="eyebrow">Панель управления</div><h2>Редактирование дела</h2><p>Меняй тексты и загружай изображения. После сохранения сайт обновится в этом браузере. Чтобы изменения увидели игроки по общей ссылке, скачай файл данных и замени им <b>case-data.json</b> на GitHub Pages.</p><div id="fields"></div><div class="editor-actions"><button onclick="saveEditor()">Сохранить изменения</button><button class="secondary" onclick="exportData()">Скачать case-data.json</button><label class="secondary" style="display:inline-flex;align-items:center;padding:12px 16px;border:1px solid;cursor:pointer">Загрузить case-data.json<input type="file" accept="application/json" style="display:none" onchange="importData(event)"></label><button class="secondary" onclick="closeEditor()">Закрыть</button></div></div></div>
+<script>
+const defaults={
+ brand:"Дело № 015",brandline:"Частное детективное агентство · Архив расследований",
+ intro:"В поместье обнаружено тело неизвестной девушки. Прошлым вечером здесь проходил большой приём, собравший множество гостей. Утром стало известно о трагедии. Личность погибшей остаётся загадкой: никто из присутствующих не может сказать, кто она и каким образом оказалась в поместье. Под подозрением находятся четверо человек. Остальные жители поместья либо провели весь вечер на виду у гостей и имеют подтверждённое алиби, либо вовсе отсутствовали в поместье в тот день.\\n\\nВам предстоит изучить обстоятельства произошедшего, сопоставить свидетельства и разобраться, что на самом деле случилось той ночью. Кто была погибшая? И кто лишил её жизни?",
+ weaponLabel:"Напишите предполагаемое орудие убийства",
+ wrong:"Ответ неправильный, попробуйте ещё раз.",
+ branches:{
+  candelabra:{
+   name:"Канделябр",clock:"11:02",clockLabel:"Какое время нужно ввести на часах?",identity:"Элен",identityLabel:"Как звали жертву?",
+   report:"15 октября тело девушки обнаружено в крайне плачевном состоянии. Её одежда сильно измята и порвана, на коже заметны многочисленные следы повреждений. Внешний вид погибшей говорит о том, что незадолго до смерти она могла подвергаться жестокому обращению. Причиной смерти стала тяжёлая травма головы, предположительно нанесённая тупым предметом. Смерть произошла почти мгновенно, около 23:15.\\n\\nПри погибшей обнаружены карманные часы и сложенное письмо. Тело обнаружено в музыкальной комнате.\\n\\nПоказания свидетелей:\\n\\nВо время приёма я заметил, как одна из дам случайно задела столик и разбила несколько хрустальных бокалов. Кажется, было около 23 часов. Она заметно растерялась и поспешила собрать осколки, надеясь, что никто ничего не заметил. На её счастье, кроме меня, кажется, действительно никто этого не увидел. Я не придал этому особого значения, хотя бокалы, насколько мне известно, были довольно дорогими.\\n\\nПоместье, конечно, впечатляет своими размерами, хотя я всегда считал его немного неудобным. Стены здесь необычайно толстые, а в некоторых комнатах даже громкий разговор за дверью практически не слышен. Однажды я заблудился, пытаясь найти библиотеку, и был удивлён тем, насколько запутанными могут оказаться переходы между помещениями. Мисс Эмилико я знаю уже довольно давно. Она часто бывает в поместье и, кажется, знакома со всеми слугами не хуже, чем члены семьи. В отличие от большинства гостей, она совершенно свободно передвигается по дому. Молодой хозяин дома большую часть вечера провёл в компании гостей. Однако позже отлучился на какое-то время. Мне показалось, что после он направился в сторону сада. Не знаю, сколько времени он там пробыл, но, когда я видел его в последний раз, он выглядел совершенно спокойным.\\n\\nПомощник хозяина, как обычно, весь вечер занимался организационными вопросами. Я видел его возле главного зала, где он разговаривал с несколькими гостями, а позже, примерно после 23:00, — в коридоре, ведущем к хозяйственным помещениям. Честно говоря, трудно представить, чтобы он хоть на минуту оставил свои обязанности. Он всегда знает, что происходит в доме, и редко упускает какую-либо мелочь.\\n\\nРоузмари, насколько я знаю, увлекается изготовлением красивых закладок. Она украшает их собственными рисунками и иногда продаёт гостям или дарит знакомым. Я сам видел несколько таких закладок — довольно необычная работа. Кажется, некоторые из них даже можно было встретить в библиотеке поместья.\\n\\nПод конец приёма я заходил в библиотеку и встретил там Эмилико. Она, кажется, рассматривала какую-то книгу или просто искала уединения вдали от шума. Я не обратил особого внимания на то, чем именно она занималась. Мы немного поговорили, после чего я покинул библиотеку. Точного времени назвать не могу, но это было уже ближе к окончанию вечера.\\n\\nВ течение вечера я несколько раз встречал Роузмари в служебной части дома. Она помогала с подготовкой комнат и, кажется, незадолго до окончания приёма относила что-то на кухню. Насколько я помню, она была довольно занята в тот вечер. Впрочем, прислуге постоянно приходилось перемещаться по дому, поэтому ручаться за то, где именно она находилась в определённый момент, я не могу.",
+   clockText:"Вы можете открыть конверт № 1. Из часов выпадает записка.",
+   evidenceIntro:"Вы можете открыть конверты № 2 и № 3. Перечень физических улик:",
+   evidence:["Письмо 1. Найдено в руках жертвы.","Газета.","Хозяйственная книга.","Письмо 2. Найдено в библиотеке.","Закладка. Найдена в книге Джулиана."],
+   ready:"Вы готовы узнать ответы на главные вопросы?",
+   victim:"Погибшая девушка оказалась иностранкой, которую долгое время удерживал взаперти маньяк. Её настоящее имя — Элен. Поскольку она прибыла из другой страны, она не была знакома никому из обитателей поместья.\\n\\nВ плену она находилась не одна. Вместе с ней была ещё девушка, из этого города. Именно она написала письмо, оставленное при погибшей. Записка, спрятанная в карманных часах, также принадлежала ей. В ней она надеялась, что кто-нибудь найдёт послание и поможет им обеим.",
+   killer:"Убийцей оказалась Эмилико.\\n\\nВечером приёма она встретила незнакомку. Состояние, в котором находилась жертва, очень испугало художницу. Девушка говорила на чужом языке, который Эмилико не понимала. До этого пленницы пытались изучать языки друг друга, поэтому речь погибшей представляла собой странную смесь знакомых слов и незнакомых выражений.\\n\\nЭмилико неправильно истолковала услышанное. Некоторые слова показались ей угрозами, а после недавнего получения письма с пугающим содержанием она была особенно напугана и насторожена. Разговор перерос в ссору. В какой-то момент Эмилико схватила канделябр и нанесла девушке смертельный удар.\\n\\nТак трагедия двух пленниц, пытавшихся выбраться на свободу, закончилась гибелью одной из них.",
+   images:["",""],clockImage:""
+  },
+  revolver:{
+   name:"Револьвер",clock:"17:05",clockLabel:"Какое время нужно ввести на часах?",identity:"письмо",identityLabel:"Какое слово было ключом?",
+   report:"Тело найдено 6 октября. Девушка одета весьма изысканно. Внешний вид и ухоженность явно указывают на принадлежность к состоятельному обществу. Причина смерти — выстрел из огнестрельного оружия. Смерть произошла почти мгновенно, около 21:05. При погибшей обнаружены карманные часы и сложенное письмо. Тело обнаружено в музыкальной комнате.\\n\\nПоказания свидетелей:\\n\\nВ тот вечер я заметил среди гостей молодую женщину, которую прежде никогда не встречал. Она была одета весьма элегантно, однако держалась несколько отстранённо. И, кажется, кого-то искала. Она почти не участвовала в общих беседах. А если говорила, речь её была с явным акцентом.\\n\\nЯ всегда удивлялся тому, насколько необычно устроено это поместье. Стены здесь очень толстые, а коридоры местами кажутся совершенно одинаковыми.\\n\\nВ последнее время в поместье было немало разговоров о расходах. Насколько я знаю, хозяин выделил своему сыну довольно крупную сумму, хотя подробности мне неизвестны. Само по себе это неудивительно. Молодой человек недавно вернулся из-за границы, и, вероятно, ему требовались деньги на обустройство.\\n\\nВо время приёма я обратил внимание на одну из молодых женщин. Она говорила довольно необычно, с лёгким акцентом, который я не смог определить. Кажется, она пыталась заговорить с кем-то из присутствующих, но разговор быстро закончился. Возможно, она просто плохо знала местный язык.\\n\\nЯ помню, что в тот вечер Эмилико некоторое время провела в гостиной, тогда было, кажется, около 21 часа. Мы разговаривали о живописи, и она показывала мне несколько своих набросков. Позже к нам присоединились ещё несколько гостей. Кажется, она была довольно увлечена разговором.\\n\\nВ середине вечера я заметил молодого хозяина поместья в коридоре возле кабинета. Он нёс какие-то бумаги и, кажется, направлялся к управляющему. Позже я видел его уже среди остальных гостей. Не знаю, сколько времени заняло это дело, но, судя по всему, оно было достаточно важным.",
+   clockText:"Вы можете открыть конверт № 1. Из часов выпадает записка.",
+   evidenceIntro:"Вы можете открыть конверты № 2 и № 3. Перечень физических улик:",
+   evidence:["Письмо 1. Найдено в руках жертвы.","Газета.","Хозяйственная книга.","Письмо 2. Найдено на кухне.","Закладка. Найдена в хозяйственных помещениях."],
+   ready:"Вы готовы узнать ответы на главные вопросы?",
+   victim:"Погибшая девушка оказалась дочерью семьи из другой страны. Когда-то её родные были состоятельны и пользовались уважением, однако постепенно лишились практически всего своего состояния.\\n\\nЗа этим разорением стоял управляющий поместья — Эдгар Блэквуд. Используя доверие семьи и доступ к финансовым документам, он манипулировал их средствами и скрывал собственные махинации.\\n\\nДевушка сумела разобраться в произошедшем и узнала человека, который разрушил жизнь её семьи. Она приехала в поместье, чтобы добиться справедливости и рассказать обо всём главе дома.",
+   killer:"Убийцей оказался Эдгар Блэквуд.\\n\\nДевушка не собиралась молчать о том, что узнала. Сначала она попыталась заставить Эдгара признаться, отправив ему письмо с угрозами раскрыть его преступления. Однако он не собирался рисковать своим положением и репутацией.\\n\\nВ середине вечера, когда девушка попыталась поговорить с ним наедине и сообщить, что намерена обратиться к главе поместья, Эдгар понял, что времени на раздумья больше нет. Он достал револьвер и выстрелил в неё. После этого постарался скрыть следы преступления, рассчитывая, что смерть незнакомой девушки не вызовет лишних вопросов.\\n\\nНа приёме также была сестра погибшей, которая, узнав о смерти сестры, решила молчать, чтобы самой не попасть под пулю.",
+   images:["",""],clockImage:""
+  }
+ }
+};
+let data=structuredClone(defaults),branch=null;
+const $=id=>document.getElementById(id);
+function load(){try{const saved=localStorage.getItem("detectiveCase");if(saved)data=JSON.parse(saved);else fetch("case-data.json").then(r=>r.ok?r.json():null).then(d=>{if(d){data=d;render()}}).catch(()=>{});}catch(e){}render()}
+function render(){
+ $("brand").textContent=data.brand;$("brandline").textContent=data.brandline;$("introText").textContent=data.intro;$("weaponLabel").textContent=data.weaponLabel;
+}
+function show(id){document.querySelectorAll(".section").forEach(s=>s.classList.remove("active"));$(id).classList.add("active");window.scrollTo({top:0,behavior:"smooth"})}
+function clean(s){return String(s||"").trim().toLocaleLowerCase("ru").replaceAll("ё","е").replace(/[.!?«»"']/g,"").replace(/\s+/g," ")}
+function checkWeapon(){let v=clean($("weaponInput").value);if(["канделябр","револьвер"].includes(v)){branch=v==="канделябр"?"candelabra":"revolver";renderBranch();show("branch")}else $("weaponFeedback").textContent=data.wrong}
+function renderBranch(){let b=data.branches[branch];$("branchText").textContent=b.report;$("clockLabel").textContent=b.clockLabel;$("branchImages").innerHTML="";b.images.forEach((src,i)=>{if(src){let f=document.createElement("figure");f.className="art";let im=document.createElement("img");im.src=src;let cap=document.createElement("figcaption");cap.textContent="Материал дела · иллюстрация "+(i+1);f.append(im,cap);$("branchImages").append(f)}})}
+function checkClock(){let b=data.branches[branch];if(clean($("clockInput").value)===clean(b.clock)){ $("clockText").textContent=b.clockText;$("identityLabel").textContent=b.identityLabel;$("clockImage").innerHTML=b.clockImage?'<img src="'+b.clockImage+'" alt="Иллюстрация к записке">':"";show("clockSuccess")}else $("clockFeedback").textContent=data.wrong}
+function checkIdentity(){let b=data.branches[branch];if(clean($("identityInput").value)===clean(b.identity)){ $("envelopeText").textContent=b.evidenceIntro;$("evidenceList").innerHTML="";b.evidence.forEach(x=>{let li=document.createElement("li");li.textContent=x;$("evidenceList").append(li)});$("readyText").textContent=b.ready;$("victimText").textContent=b.victim;$("killerText").textContent=b.killer;show("evidence")}else $("identityFeedback").textContent=data.wrong}
+function showFinal(){show("final")}
+const fields=[
+["brand","Название дела"],["brandline","Подпись над названием"],["intro","Вступительный текст"],
+["weaponLabel","Формулировка первого вопроса"],["wrong","Сообщение при неверном ответе"]
+];
+function addField(container,key,label,value,onchange){let wrap=document.createElement("div");wrap.className="editfield";let small=document.createElement("small");small.textContent=label;let area=document.createElement("textarea");area.value=value||"";area.oninput=()=>onchange(area.value);wrap.append(small,area);container.append(wrap)}
+function addImage(container,key,label,value,onchange){let wrap=document.createElement("div");wrap.className="editfield";let small=document.createElement("small");small.textContent=label;let file=document.createElement("input");file.type="file";file.accept="image/*";let status=document.createElement("small");status.textContent=value?"Изображение добавлено":"Изображение не выбрано";file.onchange=()=>{let f=file.files[0];if(!f)return;let reader=new FileReader();reader.onload=()=>{onchange(reader.result);status.textContent="Загружено: "+f.name};reader.readAsDataURL(f)};wrap.append(small,file,status);container.append(wrap)}
+function openEditor(){let c=$("fields");c.innerHTML="";fields.forEach(([k,l])=>addField(c,k,l,data[k],v=>data[k]=v));
+for(let [id,b] of Object.entries(data.branches)){let h=document.createElement("h3");h.textContent=id==="candelabra"?"Ветка: Канделябр":"Ветка: Револьвер";c.append(h);
+let names={name:"Название орудия",clock:"Правильное время",clockLabel:"Вопрос о времени",identity:"Правильный ответ на последний вопрос",identityLabel:"Последний вопрос",report:"Осмотр и показания свидетелей",clockText:"Текст после правильного времени",evidenceIntro:"Текст перед списком улик",evidence:"Список улик (каждая с новой строки)",ready:"Вопрос перед финалом",victim:"Разгадка: кем была жертва",killer:"Разгадка: кто убийца"};
+for(let [k,l] of Object.entries(names)){addField(c,id+"."+k,l,Array.isArray(b[k])?b[k].join("\n"):b[k],v=>b[k]=k==="evidence"?v.split("\n").filter(x=>x.trim()):v)}
+b.images.forEach((v,i)=>addImage(c,id+".images."+i,"Иллюстрация в ветке "+(i+1),v,x=>b.images[i]=x));addImage(c,id+".clockImage","Картинка после часов",b.clockImage,x=>b.clockImage=x);
+}
+$("editor").style.display="block"}
+function closeEditor(){$("editor").style.display="none"}
+function saveEditor(){localStorage.setItem("detectiveCase",JSON.stringify(data));render();closeEditor();alert("Изменения сохранены в этом браузере. Для общей версии скачай case-data.json и загрузи его на сайт.")}
+function exportData(){let blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});let a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="case-data.json";a.click();URL.revokeObjectURL(a.href)}
+function importData(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{data=JSON.parse(r.result);openEditor();alert("Данные загружены. Нажми «Сохранить изменения».")}catch(err){alert("Не удалось прочитать JSON-файл")}};r.readAsText(f)}
+load();
+</script></body></html>
